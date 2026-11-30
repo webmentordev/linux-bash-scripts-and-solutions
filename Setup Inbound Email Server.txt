@@ -108,6 +108,9 @@ This will ask you for the custom email password.
 $ docker exec -it mailserver setup alias add hello@example.com inbox@example.com
 $ docker exec -it mailserver setup alias add admin@example.com inbox@example.com
 
+## Update password
+$ docker exec -it mailserver setup email update inbox@example.com 'NewPassword123'
+
 ## Test
 Visit https://webmail@example.com
 Log in with inbox@example.com and your password.
