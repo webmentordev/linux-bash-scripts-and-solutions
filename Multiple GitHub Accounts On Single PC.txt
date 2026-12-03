@@ -7,33 +7,42 @@ Here is what you need to do to make it work.
 * Configure each pulled project remote repo with username & email
 
 ## New SSH key
-$ ssh-keygen -t ed25519 -C "your-work-address" -f ~/.ssh/id_ed25519_new
+$ ssh-keygen -t ed25519 -C "work-email@example.com" -f ~/.ssh/id_ed25519_work
+(Press Enter multiple times)
+
 $ nano ~/.ssh/config (create new file if does not exist, paste following)
 
 # ========================
-# Default / personal account
+# Personal account (existing key)
 Host github.com
     HostName github.com
     User git
     IdentityFile ~/.ssh/id_ed25519
     IdentitiesOnly yes
 
-# Work account (Watch out for username changes in the future)
-Host github.com-your-github-username
+# Second account
+Host github-work
     HostName github.com
     User git
-    IdentityFile ~/.ssh/id_ed25519_new
+    IdentityFile ~/.ssh/id_ed25519_work
     IdentitiesOnly yes
 # ========================
 
 $ chmod 600 ~/.ssh/config
-$ cat ~/.ssh/id_ed25519_new.pub   
+$ cat ~/.ssh/id_ed25519_work.pub   
 (This will print the key, copy and add in your work github account)
 (After that, try to git pull your project from work github account)
 
 ## Configure (Read 3rd line above)
 cd into your pulled project, and run these two commands
-$ git remote set-url origin git@github.com-ssh-url-of-your-repo.git
+$ git clone git@github-work:OTHER_USERNAME/repo.git project-name
+(Important, you see that the repo URL has @github-work. This that key name we saved in the ssh/config)
+
+$ git config user.name "your-work-github-username"
+$ git config user.email "your-work-github-email"
+
+## Change existing project's git info
+$ git remote set-url origin git@github-work:OTHER_USERNAME/repo.git
 $ git config user.name "your-work-github-username"
 $ git config user.email "your-work-github-email"
 
