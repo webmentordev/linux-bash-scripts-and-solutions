@@ -1,3 +1,7 @@
+Read File: 
+    CachyOS (Fish shell) Alias Commands - configure commands.
+    Setup Wireguard Client In Linux - Install WireGuard VPN
+
 Docker
     sudo pacman -Sy docker docker-compose containerd
     sudo systemctl enable --now docker
@@ -13,3 +17,21 @@ Go Lang:
 
 Rust Lang:
     curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+
+Compose file generator:
+    Build this project & save in /usr/local/bin
+    https://github.com/webmentordev/rustlang-projects/tree/main/compose_generator
+
+Otp Generator:
+    Build this project & save in /usr/local/bin
+    https://github.com/webmentordev/learning-go/tree/main/otp_generator
+
+Softwares list:
+    Brave Browser:
+        curl -fsS https://dl.brave.com/install.sh | sh
+    PDF reader:
+        sudo pacman -Syu okular
+    XDM Downloader:
+        sudo pacman -U xdm-app-9.0.12-1-x86_64.pkg.tar.zst
+        Install extension in the browser
+    
